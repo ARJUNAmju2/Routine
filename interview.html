@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep 🎯</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(160deg,#0a1628,#0f2847,#0a1e3d);color:#e2e8f0;min-height:100vh;font-size:16px}
+.container{max-width:800px;margin:0 auto;padding:20px}
+a.back{color:#38bdf8;text-decoration:none;font-size:.95rem;font-weight:500}
+h1{text-align:center;padding:16px 0;background:linear-gradient(135deg,#38bdf8,#06b6d4,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:2rem}
+.overall{text-align:center;margin:10px 0 16px;font-size:.95rem;color:#94a3b8}
+.bar{height:8px;background:#1e3a5f;border-radius:6px;overflow:hidden;max-width:400px;margin:6px auto}
+.bar-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#22d3ee);border-radius:6px;transition:width .3s}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+.tab{padding:12px 18px;border-radius:8px;border:1px solid #1e3a5f;background:#0f2847;color:#94a3b8;cursor:pointer;font-weight:600;font-size:.92rem;transition:all .2s;text-align:center}
+.tab.active{background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#fff;border-color:transparent}
+.tab .cnt{display:block;font-size:.78rem;margin-top:2px;opacity:.8}
+.search{width:100%;padding:12px 16px;border-radius:8px;border:1px solid #1e3a5f;background:#0f2847;color:#e2e8f0;margin-bottom:12px;font-size:1rem}
+.search::placeholder{color:#64748b}
+.sec-bar{display:flex;justify-content:space-between;font-size:.9rem;color:#94a3b8;margin-bottom:4px;font-weight:500}
+.q{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;margin-bottom:6px;border-radius:10px;background:#fff;border-left:4px solid #0ea5e9;cursor:pointer;transition:all .15s;font-size:1rem;line-height:1.5;color:#111827;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.q:hover{background:#f0f9ff;transform:translateX(3px)}
+.q.done{border-left-color:#10b981;opacity:.55}
+.q.done .qt{text-decoration:line-through;color:#6b7280}
+.qn{min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;background:#e0f2fe;color:#0369a1;flex-shrink:0}
+.q.done .qn{background:#10b981;color:#fff}
+.qt{flex:1;color:#1e293b;font-weight:500}
+.qc{font-size:1.2rem;flex-shrink:0}
+.lvl{font-size:.72rem;padding:3px 10px;border-radius:8px;color:#fff;margin-left:8px;vertical-align:middle;font-weight:600}
+.lvl.b{background:#10b981}.lvl.a{background:#f59e0b}.lvl.e{background:#ef4444}
+.btn-reset{background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.78rem;margin-top:6px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← Back to Routine</a>
+<a href="oops-coding.html" style="float:right;color:#38bdf8;text-decoration:none;font-size:.95rem;font-weight:500">💻 OOPs Coding →</a>
+<h1>🎯 Interview Prep - Crack It!</h1>
+<div class="overall"><span id="ov">0/0</span>
+<div class="bar"><div class="bar-fill" id="ovBar" style="width:0%"></div></div>
+<button class="btn-reset" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('iv_prog');render()}">Reset</button>
+<button class="btn-reset" style="background:#0ea5e9" onclick="exportIvPDF()">📄 PDF</button>
+<button class="btn-reset" style="background:#10b981" onclick="exportIvExcel()">📊 Excel</button>
+<button class="btn-reset" style="background:#f59e0b" onclick="exportIvWord()">📝 Word</button>
+</div>
+<div class="tabs" id="tabs"></div>
+<input class="search" id="search" placeholder="🔍 Search questions...">
+<div class="sec-bar"><span id="secL"></span><span id="secC"></span></div>
+<div class="bar" style="margin:0 0 12px"><div class="bar-fill" id="secBar" style="width:0%"></div></div>
+<div id="qs"></div>
+</div>
+<script>
+const DATA={
+oops:[
+// Basics
+{q:"What is Object-Oriented Programming? What are its four pillars?",l:"b"},
+{q:"What is a Class and what is an Object? How are they related?",l:"b"},
+{q:"What is Encapsulation? Why is it important?",l:"b"},
+{q:"What is Inheritance? What are the types of inheritance in C#?",l:"b"},
+{q:"What is Polymorphism? What are its types?",l:"b"},
+{q:"What is Abstraction? How is it achieved in C#?",l:"b"},
+{q:"What is the difference between a Class and a Struct?",l:"b"},
+{q:"What are Access Modifiers? Explain public, private, protected, internal.",l:"b"},
+{q:"What is the difference between private and protected?",l:"b"},
+{q:"What is a Constructor? What are the types of constructors?",l:"b"},
+{q:"What is a Destructor/Finalizer in C#?",l:"b"},
+{q:"What is the difference between this and base keyword?",l:"b"},
+{q:"What is a Static Class? When would you use it?",l:"b"},
+{q:"What is the difference between a Static method and an Instance method?",l:"b"},
+{q:"What is a Partial Class? When is it useful?",l:"b"},
+// Intermediate
+{q:"What is the difference between Method Overloading and Method Overriding?",l:"a"},
+{q:"What is Method Hiding using the new keyword? How is it different from Overriding?",l:"a"},
+{q:"What is the difference between Abstract Class and Interface?",l:"a"},
+{q:"When would you use an Abstract Class vs an Interface?",l:"a"},
+{q:"What is a Sealed Class? Why would you seal a class?",l:"a"},
+{q:"What is the difference between Shallow Copy and Deep Copy?",l:"a"},
+{q:"What is Constructor Chaining? How does it work with this() and base()?",l:"a"},
+{q:"What is the Diamond Problem? How does C# handle it?",l:"a"},
+{q:"What is Explicit Interface Implementation? When do you need it?",l:"a"},
+{q:"What is the difference between Aggregation and Composition?",l:"a"},
+{q:"What is the difference between Composition and Inheritance?",l:"a"},
+{q:"What is Operator Overloading? Give an example.",l:"a"},
+{q:"What are Generics? Why are they important in OOP?",l:"a"},
+{q:"What are Generic Constraints? Explain where T : class, new(), etc.",l:"a"},
+{q:"What is Covariance and Contravariance?",l:"a"},
+{q:"What is the difference between IEnumerable, ICollection, and IList?",l:"a"},
+{q:"What are Extension Methods? How do they follow Open/Closed Principle?",l:"a"},
+{q:"What is the difference between Coupling and Cohesion?",l:"a"},
+// Advanced / Design
+{q:"What are the SOLID Principles? Explain each with example.",l:"e"},
+{q:"What is Single Responsibility Principle (SRP)?",l:"e"},
+{q:"What is Open/Closed Principle (OCP)?",l:"e"},
+{q:"What is Liskov Substitution Principle (LSP)?",l:"e"},
+{q:"What is Interface Segregation Principle (ISP)?",l:"e"},
+{q:"What is Dependency Inversion Principle (DIP)?",l:"e"},
+{q:"What is Dependency Injection? Explain Constructor, Property, and Method injection.",l:"e"},
+{q:"What is the Singleton Pattern? How do you make it thread-safe?",l:"e"},
+{q:"What is the Factory Pattern? Explain Simple Factory vs Abstract Factory.",l:"e"},
+{q:"What is the Strategy Pattern? Give a real-world example.",l:"e"},
+{q:"What is the Observer Pattern? How does it relate to Events in C#?",l:"e"},
+{q:"What is the Decorator Pattern? When would you use it?",l:"e"},
+{q:"What is the Adapter Pattern?",l:"e"},
+{q:"What is the Repository Pattern? How do you implement it?",l:"e"},
+{q:"What is the Unit of Work Pattern?",l:"e"},
+{q:"What is the Builder Pattern? When would you use it?",l:"e"},
+{q:"What is the Template Method Pattern?",l:"e"},
+{q:"What is the difference between Dispose and Finalize? Explain IDisposable.",l:"e"},
+{q:"What are Delegates and Events? How do they relate to OOP?",l:"e"},
+{q:"What is Domain-Driven Design (DDD)? Explain Entities, Value Objects, Aggregates.",l:"e"},
+{q:"What are Anti-Patterns? Explain God Object, Spaghetti Code.",l:"e"}
+],
+csharp:[
+// Basics
+{q:"What is C# and what are its key features?",l:"b"},
+{q:"What is the difference between Value Types and Reference Types?",l:"b"},
+{q:"What is Boxing and Unboxing?",l:"b"},
+{q:"What is the difference between String and StringBuilder?",l:"b"},
+{q:"What is the difference between == and .Equals()?",l:"b"},
+{q:"What are Nullable Types? How do you use the ? operator?",l:"b"},
+{q:"What is the difference between const and readonly?",l:"b"},
+{q:"What is an Enum? When would you use it?",l:"b"},
+{q:"What is the difference between Array and ArrayList?",l:"b"},
+{q:"What is a Namespace and why is it used?",l:"b"},
+{q:"What are Properties? Difference between auto and full properties?",l:"b"},
+{q:"What is the difference between ref and out parameters?",l:"b"},
+{q:"What is the difference between throw and throw ex?",l:"b"},
+{q:"What is type casting? Explain implicit and explicit casting.",l:"b"},
+{q:"What is the purpose of the using statement?",l:"b"},
+{q:"What is the var keyword? Is it dynamic typing?",l:"b"},
+{q:"What is the difference between is and as keyword?",l:"b"},
+// Intermediate
+{q:"What are Delegates? Explain Multicast Delegates.",l:"a"},
+{q:"What are Events and how do they differ from Delegates?",l:"a"},
+{q:"Explain async and await. How does asynchronous programming work?",l:"a"},
+{q:"What is LINQ? Explain Query Syntax vs Method Syntax.",l:"a"},
+{q:"What is the difference between IEnumerable and IQueryable?",l:"a"},
+{q:"What are Lambda Expressions? How are they used?",l:"a"},
+{q:"What is the difference between Func, Action, and Predicate?",l:"a"},
+{q:"What is the difference between Task and Thread?",l:"a"},
+{q:"What is the yield keyword and how does it work?",l:"a"},
+{q:"What is Reflection in C#? When would you use it?",l:"a"},
+{q:"What are Attributes? How do you create Custom Attributes?",l:"a"},
+{q:"What is the difference between List<T> and Dictionary<TKey,TValue>?",l:"a"},
+{q:"What are Tuples? Difference between Tuple and ValueTuple?",l:"a"},
+{q:"What is the Null Coalescing (??) and Null Conditional (?.) operator?",l:"a"},
+{q:"What is Pattern Matching in C#?",l:"a"},
+{q:"What is the difference between Managed and Unmanaged code?",l:"a"},
+{q:"What are Indexers in C#?",l:"a"},
+// Advanced
+{q:"Explain the Garbage Collector. What are Gen0, Gen1, Gen2?",l:"e"},
+{q:"What is the difference between Finalize and Dispose?",l:"e"},
+{q:"How does the CLR (Common Language Runtime) work?",l:"e"},
+{q:"What is Span<T> and Memory<T>? When would you use them?",l:"e"},
+{q:"Explain the Task Parallel Library (TPL).",l:"e"},
+{q:"What are Expression Trees?",l:"e"},
+{q:"What is ConfigureAwait(true) vs ConfigureAwait(false)?",l:"e"},
+{q:"How do you handle Thread Safety? Explain lock, Monitor, Semaphore, Mutex.",l:"e"},
+{q:"What are Source Generators in C#?",l:"e"},
+{q:"What is the difference between .NET Framework, .NET Core, and .NET 5/6/7/8?",l:"e"},
+{q:"How do you avoid Memory Leaks in C#?",l:"e"},
+{q:"What are Channels in C#?",l:"e"},
+{q:"How does the JIT Compiler work? What is AOT Compilation?",l:"e"},
+{q:"What is IAsyncEnumerable<T>?",l:"e"},
+{q:"Explain Record types. How are they different from Class and Struct?",l:"e"},
+{q:"What is the volatile keyword?",l:"e"},
+{q:"What are Weak References? When would you use them?",l:"e"}
+],
+mvc:[
+// Basics
+{q:"What is ASP.NET MVC? Explain the MVC pattern.",l:"b"},
+{q:"What is the difference between ASP.NET MVC and Web Forms?",l:"b"},
+{q:"What is a Controller? What is its role?",l:"b"},
+{q:"What is a View? What is Razor syntax?",l:"b"},
+{q:"What is a Model? Explain Model Binding.",l:"b"},
+{q:"What is Routing? Explain Attribute Routing vs Convention Routing.",l:"b"},
+{q:"What are HTML Helpers? Give examples.",l:"b"},
+{q:"What is the difference between ViewBag, ViewData, and TempData?",l:"b"},
+{q:"What are Action Results? Name different types.",l:"b"},
+{q:"What is the difference between GET and POST?",l:"b"},
+{q:"What is Layout in MVC? How does _Layout.cshtml work?",l:"b"},
+{q:"What are Partial Views? When would you use them?",l:"b"},
+{q:"What is the wwwroot folder in .NET Core?",l:"b"},
+{q:"What is Program.cs in .NET 6+? Explain Minimal Hosting Model.",l:"b"},
+{q:"What is appsettings.json? How do you read configuration?",l:"b"},
+{q:"What are Tag Helpers? How are they different from HTML Helpers?",l:"b"},
+{q:"What is the difference between ASP.NET MVC 5 and ASP.NET Core MVC?",l:"b"},
+// Intermediate
+{q:"What are Filters? Explain Authorization, Action, Result, Exception filters.",l:"a"},
+{q:"What is Dependency Injection in ASP.NET Core? Explain Transient, Scoped, Singleton.",l:"a"},
+{q:"What is Middleware? How does the Request Pipeline work?",l:"a"},
+{q:"What are Areas in MVC? When would you use them?",l:"a"},
+{q:"What is Entity Framework Core? Code First vs Database First?",l:"a"},
+{q:"What are Migrations in EF Core? How do you manage them?",l:"a"},
+{q:"What is the Repository Pattern with EF Core?",l:"a"},
+{q:"What is Model Validation? Explain Data Annotations and FluentValidation.",l:"a"},
+{q:"What is the difference between AddSingleton, AddScoped, and AddTransient?",l:"a"},
+{q:"What is CORS? How do you configure it?",l:"a"},
+{q:"What is the difference between Web API and MVC in ASP.NET Core?",l:"a"},
+{q:"What are Razor Pages? How are they different from MVC?",l:"a"},
+{q:"What is SignalR? When would you use it?",l:"a"},
+{q:"What is Caching? Explain In-Memory and Distributed Caching.",l:"a"},
+{q:"What is the Options Pattern in ASP.NET Core?",l:"a"},
+{q:"How do you implement Authentication and Authorization?",l:"a"},
+{q:"What is the difference between Cookie and Token-based Authentication?",l:"a"},
+// Advanced
+{q:"How do you implement JWT Authentication in Web API?",l:"e"},
+{q:"What is CQRS Pattern? How do you implement it with MediatR?",l:"e"},
+{q:"What is the Mediator Pattern and MediatR?",l:"e"},
+{q:"How do you implement Global Exception Handling?",l:"e"},
+{q:"What are Health Checks? How do you implement them?",l:"e"},
+{q:"How do you implement API Versioning?",l:"e"},
+{q:"What is gRPC? How does it compare to REST?",l:"e"},
+{q:"How do you implement Rate Limiting?",l:"e"},
+{q:"What is the Outbox Pattern?",l:"e"},
+{q:"How do you implement Background Services using IHostedService?",l:"e"},
+{q:"What is the difference between Minimal APIs and Controller-based APIs?",l:"e"},
+{q:"How do you implement Microservices with .NET?",l:"e"},
+{q:"How do you optimize EF Core queries for performance?",l:"e"},
+{q:"What is Docker containerization for .NET?",l:"e"},
+{q:"How do you implement CI/CD for .NET Core?",l:"e"},
+{q:"What is the Saga Pattern for distributed transactions?",l:"e"}
+],
+plsql:[
+// Basics
+{q:"What is PL/SQL? How is it different from SQL?",l:"b"},
+{q:"What is a PL/SQL Block? Explain DECLARE, BEGIN, EXCEPTION, END.",l:"b"},
+{q:"What are Variables in PL/SQL? How do you declare them?",l:"b"},
+{q:"What is the %TYPE attribute?",l:"b"},
+{q:"What is the %ROWTYPE attribute?",l:"b"},
+{q:"What are Cursors? Explain Implicit vs Explicit Cursors.",l:"b"},
+{q:"What is the difference between WHERE and HAVING?",l:"b"},
+{q:"What are Joins? Explain INNER, LEFT, RIGHT, FULL JOIN.",l:"b"},
+{q:"What is a Stored Procedure? How do you create one?",l:"b"},
+{q:"What is a Function? Difference between Procedure and Function?",l:"b"},
+{q:"What are IN, OUT, and IN OUT parameters?",l:"b"},
+{q:"What is NVL? Difference between NVL and NVL2?",l:"b"},
+{q:"What is the difference between DELETE, TRUNCATE, and DROP?",l:"b"},
+{q:"What are Constraints? Explain PK, FK, UNIQUE, CHECK, NOT NULL.",l:"b"},
+{q:"What is a Sequence? How do you use it?",l:"b"},
+{q:"What is DECODE? How is it different from CASE?",l:"b"},
+{q:"What is the difference between CHAR and VARCHAR2?",l:"b"},
+// Intermediate
+{q:"What are Triggers? Explain BEFORE, AFTER, INSTEAD OF triggers.",l:"a"},
+{q:"What are Packages? Explain Package Specification and Body.",l:"a"},
+{q:"What is a REF CURSOR? Strong vs Weak REF CURSOR?",l:"a"},
+{q:"What are Collections? Explain VARRAY, Nested Table, Associative Array.",l:"a"},
+{q:"What is BULK COLLECT and FORALL?",l:"a"},
+{q:"What is the difference between UNION and UNION ALL?",l:"a"},
+{q:"What are Analytical Functions? Explain ROW_NUMBER, RANK, DENSE_RANK.",l:"a"},
+{q:"What is a Materialized View? How is it different from a View?",l:"a"},
+{q:"What is the MERGE statement?",l:"a"},
+{q:"What are Exceptions? Explain Predefined and User-Defined Exceptions.",l:"a"},
+{q:"What is PRAGMA EXCEPTION_INIT?",l:"a"},
+{q:"What is the difference between RAISE and RAISE_APPLICATION_ERROR?",l:"a"},
+{q:"What is a Database Link?",l:"a"},
+{q:"What are Indexes? Explain B-Tree vs Bitmap Indexes.",l:"a"},
+{q:"What is EXPLAIN PLAN? How do you read an Execution Plan?",l:"a"},
+{q:"What is the WITH clause (CTE)?",l:"a"},
+{q:"What is the difference between Correlated and Non-Correlated Subqueries?",l:"a"},
+// Advanced
+{q:"How do you optimize slow-running PL/SQL queries?",l:"e"},
+{q:"What is Partitioning? Explain Range, List, Hash, Composite.",l:"e"},
+{q:"What is the Oracle Optimizer? CBO vs RBO?",l:"e"},
+{q:"What are Hints? Give examples of commonly used hints.",l:"e"},
+{q:"What is AUTONOMOUS_TRANSACTION?",l:"e"},
+{q:"How do you handle Deadlocks in Oracle?",l:"e"},
+{q:"What is Oracle Advanced Queuing (AQ)?",l:"e"},
+{q:"What is DBMS_SCHEDULER? How do you schedule jobs?",l:"e"},
+{q:"What is Flashback Technology?",l:"e"},
+{q:"How do you implement Row-Level Security?",l:"e"},
+{q:"What is UTL_FILE? How do you read/write files?",l:"e"},
+{q:"What is Dynamic SQL? Explain EXECUTE IMMEDIATE and DBMS_SQL.",l:"e"},
+{q:"What is the difference between GLOBAL and PRIVATE TEMPORARY TABLE?",l:"e"},
+{q:"How do you implement Audit Trails?",l:"e"},
+{q:"What is RESULT_CACHE hint?",l:"e"},
+{q:"What is Edition-Based Redefinition?",l:"e"},
+{q:"What is the difference between CONNECT BY and Recursive CTE?",l:"e"}
+]
+};
+
+const CATS=[
+{id:'oops',name:'OOPs',clr:'#ff6f00'},
+{id:'csharp',name:'C#',clr:'#764ba2'},
+{id:'mvc',name:'MVC / .NET Core',clr:'#2196f3'},
+{id:'plsql',name:'PL/SQL',clr:'#4caf50'}
+];
+const LVL={b:'Beginner',a:'Advanced',e:'Experienced'};
+
+let cur='oops';
+const searchEl=document.getElementById('search');
+searchEl.addEventListener('input',render);
+
+function gp(){return JSON.parse(localStorage.getItem('iv_prog')||'{}')}
+function sp(p){localStorage.setItem('iv_prog',JSON.stringify(p))}
+
+function tog(cat,i){const p=gp();const k=cat+'_'+i;p[k]=!p[k];sp(p);render()}
+
+function render(){
+  const p=gp(),s=searchEl.value.toLowerCase();
+  // overall
+  let tAll=0,dAll=0;
+  CATS.forEach(c=>{DATA[c.id].forEach((_,i)=>{tAll++;if(p[c.id+'_'+i])dAll++})});
+  document.getElementById('ov').textContent=dAll+'/'+tAll+' Completed';
+  document.getElementById('ovBar').style.width=(tAll?(dAll/tAll*100):0)+'%';
+
+  // tabs
+  document.getElementById('tabs').innerHTML=CATS.map(c=>{
+    let t=DATA[c.id].length,d=DATA[c.id].filter((_,i)=>p[c.id+'_'+i]).length;
+    return `<div class="tab ${cur===c.id?'active':''}" onclick="cur='${c.id}';render()">${c.name}<span class="cnt">${d}/${t}</span></div>`;
+  }).join('');
+
+  // section
+  const qs=DATA[cur],cat=CATS.find(c=>c.id===cur);
+  let d=qs.filter((_,i)=>p[cur+'_'+i]).length;
+  document.getElementById('secL').textContent=cat.name;
+  document.getElementById('secC').textContent=d+'/'+qs.length;
+  document.getElementById('secBar').style.width=(d/qs.length*100)+'%';
+  document.getElementById('secBar').style.background=cat.clr;
+
+  let html='',n=0;
+  qs.forEach((q,i)=>{
+    if(s&&!q.q.toLowerCase().includes(s))return;
+    n++;
+    const done=!!p[cur+'_'+i];
+    html+=`<div class="q ${done?'done':''}" onclick="tog('${cur}',${i})">
+      <div class="qn">${n}</div>
+      <div class="qt">${q.q}<span class="lvl ${q.l}">${LVL[q.l]}</span></div>
+      <div class="qc">${done?'✅':'⬜'}</div>
+    </div>`;
+  });
+  document.getElementById('qs').innerHTML=html||'<div style="text-align:center;color:#64748b;padding:30px;font-size:1rem">No questions match.</div>';
+}
+render();
+
+function exportIvPDF() {
+  const p = gp();
+  const w = window.open('', '_blank');
+  let html = '';
+  CATS.forEach(c => {
+    html += `<h2 style="color:#0ea5e9;margin-top:20px">${c.name}</h2><table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr><th style="background:#0ea5e9;color:#fff;padding:8px;border:1px solid #ddd;text-align:left">#</th><th style="background:#0ea5e9;color:#fff;padding:8px;border:1px solid #ddd;text-align:left">Question</th><th style="background:#0ea5e9;color:#fff;padding:8px;border:1px solid #ddd;text-align:left">Level</th><th style="background:#0ea5e9;color:#fff;padding:8px;border:1px solid #ddd;text-align:left">Status</th></tr>`;
+    DATA[c.id].forEach((q, i) => {
+      const done = !!p[c.id + '_' + i];
+      html += `<tr><td style="border:1px solid #ddd;padding:6px">${i+1}</td><td style="border:1px solid #ddd;padding:6px">${q.q}</td><td style="border:1px solid #ddd;padding:6px">${LVL[q.l]}</td><td style="border:1px solid #ddd;padding:6px;color:${done?'green':'red'};font-weight:700">${done?'✅ Covered':'⬜ Pending'}</td></tr>`;
+    });
+    const d = DATA[c.id].filter((_,i) => p[c.id+'_'+i]).length;
+    html += `</table><p><b>Progress: ${d}/${DATA[c.id].length}</b></p>`;
+  });
+  w.document.write(`<html><head><title>Interview Prep Report</title><style>body{font-family:Segoe UI,sans-serif;padding:30px}h1{color:#0369a1}</style></head><body><h1>🎯 Interview Prep Report</h1>${html}<script>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+function exportIvExcel() {
+  const p = gp();
+  let csv = 'Category,#,Question,Level,Status\n';
+  CATS.forEach(c => {
+    DATA[c.id].forEach((q, i) => {
+      const done = !!p[c.id + '_' + i];
+      csv += `"${c.name}",${i+1},"${q.q.replace(/"/g,'""')}","${LVL[q.l]}","${done?'Covered':'Pending'}"\n`;
+    });
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Interview_Prep_Report.csv';
+  a.click();
+}
+
+function exportIvWord() {
+  const p = gp();
+  let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Segoe UI,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px}th{background:#0ea5e9;color:#fff}h1{color:#0369a1}h2{color:#0ea5e9}</style></head><body><h1>🎯 Interview Prep Report</h1>`;
+  CATS.forEach(c => {
+    html += `<h2>${c.name}</h2><table><tr><th>#</th><th>Question</th><th>Level</th><th>Status</th></tr>`;
+    DATA[c.id].forEach((q, i) => {
+      const done = !!p[c.id + '_' + i];
+      html += `<tr><td>${i+1}</td><td>${q.q}</td><td>${LVL[q.l]}</td><td style="color:${done?'green':'red'};font-weight:700">${done?'Covered':'Pending'}</td></tr>`;
+    });
+    const d = DATA[c.id].filter((_,i) => p[c.id+'_'+i]).length;
+    html += `</table><p><b>Progress: ${d}/${DATA[c.id].length}</b></p>`;
+  });
+  html += '</body></html>';
+  const blob = new Blob([html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Interview_Prep_Report.doc';
+  a.click();
+}
+</script>
+</body>
+</html>
